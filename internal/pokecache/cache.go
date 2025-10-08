@@ -7,14 +7,13 @@ import (
 
 type Cache struct {
 	cache map[string]cacheEntry
-	mu *sync.Mutex
+	mu    *sync.Mutex
 }
 
 type cacheEntry struct {
 	createdAt time.Time
-	val []byte
+	val       []byte
 }
-
 
 func (c *Cache) List() map[string]cacheEntry {
 	return c.cache
@@ -29,7 +28,7 @@ func (c *Cache) Add(key string, val []byte) error {
 	defer c.mu.Unlock()
 	c.cache[key] = cacheEntry{
 		createdAt: time.Now(),
-		val: val,
+		val:       val,
 	}
 	return nil
 }
@@ -62,9 +61,8 @@ func (c *Cache) reapLoop(interval time.Duration) {
 func NewCache(interval time.Duration) *Cache {
 	c := &Cache{
 		cache: make(map[string]cacheEntry),
-		mu: &sync.Mutex{},
+		mu:    &sync.Mutex{},
 	}
 	go c.reapLoop(interval)
 	return c
 }
-
