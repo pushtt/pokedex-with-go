@@ -8,7 +8,7 @@ type Config struct {
 	Previous *string
 	Next *string
 	Current *string
-	Pokedex map[string]struct{}
+	Pokedex map[string]*pokeapi.SimplePokemonInfo
 	Cache pokecache.Cache
 	Client pokeapi.PokeAPIClient
 }

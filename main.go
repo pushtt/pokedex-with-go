@@ -16,7 +16,7 @@ func main() {
 		Previous: nil,
 		Next: nil,
 		Current: nil,
-		Pokedex: make(map[string]struct{}),
+		Pokedex: make(map[string]*pokeapi.SimplePokemonInfo),
 		Client: pokeapi.NewClient(cache),
 		Cache: *cache,
 	}
