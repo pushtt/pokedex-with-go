@@ -7,23 +7,22 @@ import (
 )
 
 type simpleStats struct {
-		Hp int
-		Attack int
-		Defense int
-		SpecialAttack int
-		SpecialDefense int
-		Speed int
+	Hp             int
+	Attack         int
+	Defense        int
+	SpecialAttack  int
+	SpecialDefense int
+	Speed          int
 }
 
 type simpleType []string
 
 type SimplePokemonInfo struct {
-	Name string
+	Name   string
 	Height int
 	Weight int
-	Stats simpleStats
-	Type simpleType
-
+	Stats  simpleStats
+	Type   simpleType
 }
 
 func (c *PokeAPIClient) GetPokemon(pokemonName *string) (*SimplePokemonInfo, error) {
@@ -41,7 +40,7 @@ func (c *PokeAPIClient) GetPokemon(pokemonName *string) (*SimplePokemonInfo, err
 			return nil, fmt.Errorf("error unmarshalling cached data: %w", err)
 		}
 
-		 return &pokemonInfo, nil
+		return &pokemonInfo, nil
 	}
 
 	// Proceed with HTTP request if not in cache
@@ -91,11 +90,11 @@ func (c *PokeAPIClient) GetPokemon(pokemonName *string) (*SimplePokemonInfo, err
 	}
 
 	pokemonInfo := SimplePokemonInfo{
-		Name: *pokemonName,
+		Name:   *pokemonName,
 		Height: pokemon.Height,
 		Weight: pokemon.Weight,
-		Stats: stats,
-		Type: types,
+		Stats:  stats,
+		Type:   types,
 	}
 
 	pokemonInfoBytes, err := json.Marshal(pokemonInfo)
@@ -106,4 +105,3 @@ func (c *PokeAPIClient) GetPokemon(pokemonName *string) (*SimplePokemonInfo, err
 
 	return &pokemonInfo, nil
 }
-

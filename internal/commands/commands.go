@@ -152,7 +152,6 @@ func catch(cfg *config.Config, pokemon *string) error {
 	return nil
 }
 
-
 func inspect(cfg *config.Config, pokemon *string) error {
 	if pokemon == nil {
 		return fmt.Errorf("No pokemon to inspect!\n")

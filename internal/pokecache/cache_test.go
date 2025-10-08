@@ -7,11 +7,10 @@ import (
 	"github.com/stretchr/testify/assert"
 )
 
-
 func TestCacheGet(t *testing.T) {
 	const interval = 5 * time.Second
 
-	t.Run("Test Key Exist", func (t *testing.T) {
+	t.Run("Test Key Exist", func(t *testing.T) {
 		key := "https://example.com"
 		val := []byte("testdata")
 
@@ -64,9 +63,8 @@ func TestCacheList(t *testing.T) {
 	}
 
 	assert.Equal(t, map[string][]byte{
-	"https://example.com": []byte("testdata"),
-	"https://example2.com": []byte("testdata2"),
-	"https://example3.com": []byte("testdata3"),
-	} , cacheDataPart)
+		"https://example.com":  []byte("testdata"),
+		"https://example2.com": []byte("testdata2"),
+		"https://example3.com": []byte("testdata3"),
+	}, cacheDataPart)
 }
-

@@ -14,11 +14,11 @@ func main() {
 	cache := pokecache.NewCache(cacheInterval)
 	config := config.Config{
 		Previous: nil,
-		Next: nil,
-		Current: nil,
-		Pokedex: make(map[string]*pokeapi.SimplePokemonInfo),
-		Client: pokeapi.NewClient(cache),
-		Cache: *cache,
+		Next:     nil,
+		Current:  nil,
+		Pokedex:  make(map[string]*pokeapi.SimplePokemonInfo),
+		Client:   pokeapi.NewClient(cache),
+		Cache:    *cache,
 	}
 	repl.StartREPL(&config)
 }
